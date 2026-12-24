@@ -50,10 +50,11 @@ type Graphs struct {
 }
 
 type Datasource struct {
-	Name   string            `yaml:"name"`
-	Type   string            `yaml:"type"`
-	Url    string            `yaml:"url"`
-	Extras map[string]string `yaml:"extras"`
+	Name    string            `yaml:"name"`
+	Type    string            `yaml:"type"`
+	Url     string            `yaml:"url"`
+	Timeout time.Duration     `yaml:"timeout"`
+	Extras  map[string]string `yaml:"extras"`
 }
 
 type Config struct {
@@ -117,6 +118,12 @@ func setDefaults(conf *Config) {
 			Type: "prometheus",
 			Url:  conf.Prometheus,
 		})
+	}
+
+	for i := range conf.Datasources {
+		if conf.Datasources[i].Timeout == 0 {
+			conf.Datasources[i].Timeout = time.Second * 10
+		}
 	}
 
 	for i, svc := range conf.Services {
