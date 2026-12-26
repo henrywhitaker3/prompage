@@ -3,4 +3,4 @@ name: prompage-helm
 description: A Helm chart for PromPage
 type: application
 version: 0.2.0
-appVersion: "v1.6.3"
+appVersion: "v1.6.5"
