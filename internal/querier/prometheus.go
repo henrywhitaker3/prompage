@@ -26,7 +26,7 @@ type Prometheus struct {
 func NewPrometheus(conf config.Datasource) (*Prometheus, error) {
 	client, err := prometheus.NewClient(prometheus.Config{
 		Address: conf.Url,
-		Client:  http.DefaultClient,
+		Client:  &http.Client{Timeout: conf.Timeout},
 	})
 	if err != nil {
 		return nil, err

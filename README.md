@@ -15,6 +15,8 @@ datasources:
   - name: prometheus
     url: http://prometheus:9000
     type: prometheus
+    # Optional. How long a query may take, prometheus only (default: 10s)
+    timeout: 10s
   - name: datadog
     url: datadoghq.eu
     type: datadog

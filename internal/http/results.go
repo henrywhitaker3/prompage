@@ -71,8 +71,9 @@ func (c *ResultCache) Work(ctx context.Context) {
 		case <-ctx.Done():
 			return
 		case <-ticker.C:
+			results := c.collector.Collect(ctx)
 			c.mu.Lock()
-			c.results = c.collector.Collect(ctx)
+			c.results = results
 			c.time = time.Now()
 			c.mu.Unlock()
 		}
